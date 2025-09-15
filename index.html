@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sentinel-2 Map Test</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    #map { height: 100vh; width: 100%; }
+    body { margin: 0; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    // Initialize map centered on Orléans, France
+    var map = L.map('map').setView([47.9025, 1.909], 10);
+
+    // Add Sentinel Hub WMS layer (TRUE_COLOR)
+    L.tileLayer.wms("https://services.sentinel-hub.com/ogc/wms/ec33a269-ab29-49db-ae6b-77058dc9d53a", {
+      tileSize: 512,
+      attribution: "Sentinel-2 data © Copernicus / Sentinel Hub",
+      layers: "TRUE_COLOR",
+      format: "image/png",
+      transparent: false
+    }).addTo(map);
+  </script>
+</body>
+</html>
